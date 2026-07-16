@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tic Tac Toe</title>
+
+    <link rel="stylesheet" href="style.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <main class="container">
+      <h1>Tic Tac Toe</h1>
+      <section class="setup">
+        <div class="player-card">
+          <h2>Player 1</h2>
+
+          <input type="text" id="player1" placeholder="Enter your name" />
+
+          <p>Select Your Symbol</p>
+
+          <div class="symbols">
+            <label>
+              <input type="radio" name="symbol" value="X" checked />
+              X
+            </label>
+
+            <label>
+              <input type="radio" name="symbol" value="O" />
+              O
+            </label>
+          </div>
+        </div>
+
+        <div class="player-card">
+          <h2>Player 2</h2>
+
+          <input type="text" id="player2" placeholder="Enter your name" />
+
+          <div class="assigned">
+            <p>
+              Symbol:
+              <span id="player2-symbol"> Auto Assigned </span>
+            </p>
+          </div>
+        </div>
+
+        <button class="start-btn">Start Game</button>
+      </section>
+
+      <!-- ================= GAME ================= -->
+
+      <section class="game">
+        <p class="status">Player X's Turn</p>
+
+        <div class="board">
+          <button class="cell" data-index="0"></button>
+          <button class="cell" data-index="1"></button>
+          <button class="cell" data-index="2"></button>
+
+          <button class="cell" data-index="3"></button>
+          <button class="cell" data-index="4"></button>
+          <button class="cell" data-index="5"></button>
+
+          <button class="cell" data-index="6"></button>
+          <button class="cell" data-index="7"></button>
+          <button class="cell" data-index="8"></button>
+        </div>
+
+        <button class="restart">Restart Game</button>
+      </section>
+    </main>
+  </body>
+</html>
