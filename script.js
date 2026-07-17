@@ -21,10 +21,10 @@ let isClicked = true;
 
 // Draw the X or O
 cellBtns.forEach((cell) => {
-    cell.addEventListener("click", () => {
-        const index = Number(cell.dataset.index);
-        game.playRound(index);
-    });
+	cell.addEventListener("click", () => {
+		const index = Number(cell.dataset.index);
+		game.playRound(index);
+	});
 });
 
 // Restart Button Working
@@ -81,9 +81,15 @@ function GameController() {
 		// Try to place the current player's mark
 		const validMove = gameboard.placeMark(index, currentPlayer.marker);
 
-		if(validMove) {
-			checkWinner();
-			switchPlayers();
+		if (validMove) {
+			gameOver = checkWinner();
+			if(!gameOver) {
+				switchPlayers();
+			}
+			if(gameOver) {
+				console.log("winner is this guy", currentPlayer.name);
+				return;
+			}
 		}
 		// If the move is invalid, stop here
 		if (!validMove) {
@@ -97,17 +103,21 @@ function GameController() {
 
 	const checkWinner = () => {
 		const board = gameboard.getBoard();
-		for(let i=0; i<winning_combinations.length; i++) {
-			const [a,b,c] = winning_combinations[i]
-			if(board[a]===currentPlayer.marker && board[b]===currentPlayer.marker && board[c] === currentPlayer.marker) {
+		for (let i = 0; i < winning_combinations.length; i++) {
+			const [a, b, c] = winning_combinations[i];
+			if (
+				board[a] === currentPlayer.marker &&
+				board[b] === currentPlayer.marker &&
+				board[c] === currentPlayer.marker
+			) {
 				console.log("Winner is ", currentPlayer.name);
-				return;
+				return true;
 			}
 		}
 	};
 
 	return {
-		playRound
+		playRound,
 	};
 }
 
