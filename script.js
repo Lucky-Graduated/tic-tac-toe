@@ -82,6 +82,7 @@ function GameController() {
 		const validMove = gameboard.placeMark(index, currentPlayer.marker);
 
 		if(validMove) {
+			checkWinner();
 			switchPlayers();
 		}
 		// If the move is invalid, stop here
@@ -95,7 +96,14 @@ function GameController() {
 	};
 
 	const checkWinner = () => {
-		
+		const board = gameboard.getBoard();
+		for(let i=0; i<winning_combinations.length; i++) {
+			const [a,b,c] = winning_combinations[i]
+			if(board[a]===currentPlayer.marker && board[b]===currentPlayer.marker && board[c] === currentPlayer.marker) {
+				console.log("Winner is ", currentPlayer.name);
+				return;
+			}
+		}
 	};
 
 	return {
