@@ -1,33 +1,48 @@
-const guiBoard = document.querySelector(".board");
+// Query Selector for the setup
 
+// Query Selector for the game
+const guiBoard = document.querySelector(".board");
 const cellBtns = guiBoard.querySelectorAll(".cell");
 const restartGame = document.querySelector(".restart");
 
-cellBtns.forEach(element => {
-    element.addEventListener("click", () => {
-        element.textContent = "x"
-        console.log(element.dataset.index)
-    })
+// All possible comb to win the game
+const winning_combinations = [
+	[0, 1, 2],
+	[3, 4, 5],
+	[6, 7, 8],
+	[0, 3, 6],
+	[1, 4, 7],
+	[2, 5, 8],
+	[0, 4, 8],
+	[2, 4, 6],
+];
+
+let isClicked = true;
+
+// Draw the X or O
+cellBtns.forEach((cell) => {
+    cell.addEventListener("click", () => {
+        const index = Number(cell.dataset.index);
+        game.playRound(index);
+    });
 });
 
 // Restart Button Working
-
 restartGame.addEventListener("click", () => {
-    window.location.reload();
-})
+	window.location.reload();
+});
 
-
+// GameBoard
 function Gameboard() {
 	const board = ["", "", "", "", "", "", "", "", ""];
 
 	const getBoard = () => board;
-
-	const placeMark = (index, marker) => {
+	const placeMark = (index, playerMark) => {
 		if (board[index] === "") {
-			board[index] = marker;
-		} else {
-			console.log("There is already someone");
+			board[index] = playerMark;
+			return true;
 		}
+		return false;
 	};
 	const reset = () => {
 		board.fill("");
@@ -35,21 +50,57 @@ function Gameboard() {
 	return { getBoard, placeMark, reset };
 }
 
-function Player() {
-    const name = "";
-    const marker = "";
-    return {name, marker};
+function Player(name, marker) {
+	return {
+		name,
+		marker,
+	};
 }
 
 function GameController() {
-    const checkTurn = () => {
+	// Game board
+	const gameboard = Gameboard();
 
-    };
+	// Players
+	const player1 = Player("What", "X");
+	const player2 = Player("Why", "O");
 
-    const checkMark = () => {
+	// Game state
+	let currentPlayer = player1;
+	let gameOver = false;
 
-    };
-    const switchPlayer = () => {
+	const switchPlayers = () => {
+		if (currentPlayer === player1) {
+			currentPlayer = player2;
+		} else {
+			currentPlayer = player1;
+		}
+	};
 
-    };
+	const playRound = (index) => {
+		// Try to place the current player's mark
+		const validMove = gameboard.placeMark(index, currentPlayer.marker);
+
+		if(validMove) {
+			switchPlayers();
+		}
+		// If the move is invalid, stop here
+		if (!validMove) {
+			console.log("Cell already occupied!");
+			return;
+		}
+
+		// For now, just print the board
+		console.log(gameboard.getBoard());
+	};
+
+	const checkWinner = () => {
+		
+	};
+
+	return {
+		playRound
+	};
 }
+
+const game = GameController();
